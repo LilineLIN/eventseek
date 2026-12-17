@@ -16,3 +16,10 @@ data/external/
 # OS
 .DS_Store
 Thumbs.db
+.DS_Store?
+._*
+desktop.ini
+.vscode/
+.idea/
+*.swp
+node_modules/
