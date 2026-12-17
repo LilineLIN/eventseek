@@ -1,22 +1,18 @@
-# OS generated files
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Generated outputs and large local data
+output/
+data/external/
+
+# Local tool settings
+.claude/
+.vercel/
+
+# OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-desktop.ini
-
-# Editor directories and files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Vercel
-.vercel
-
-# Node (if any tooling added later)
-node_modules/

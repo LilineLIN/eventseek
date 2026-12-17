@@ -15,21 +15,11 @@
 | 8 screens, 13 core functions | ✅ |
 | 204 plots embedded (20 curated + 185 background) | ✅ |
 
-### Project Structure
+### What gets deployed
 
-```
-website/                  ← This is your deploy root
-├── .gitignore            ← Git exclusions
-├── vercel.json           ← Vercel config (clean URLs, CORS)
-├── index.html            ← Production site (self-contained)
-├── prototype.html        ← Earlier prototype (can delete pre-deploy)
-└── data/                 ← Source derivation files (not loaded at runtime)
-    ├── all_study_plots.json
-    ├── curated_plots.json
-    └── typo_summary.json
-```
+Vercel serves the repository root. Only `index.html` and `vercel.json` are needed for the site; all plot data is embedded inline in `index.html`. The `pipeline/`, `data/` and `docs/` folders are research material and are not loaded by the page.
 
-> **Note:** The `data/` JSON files are source artifacts — `index.html` embeds all plot data inline as JavaScript arrays. They are safe to deploy (small files) but not required for the site to work.
+> This guide was written for the first deployment (June 2026). Steps 1–2 describe how the repository was created and are kept for reference.
 
 ---
 
@@ -153,32 +143,6 @@ Open `https://zhiyiarchi.com` and verify:
 
 ---
 
-## Optional — Remove `prototype.html`
-
-If you don't want the prototype publicly accessible:
-
-```bash
-git rm prototype.html
-git commit -m "Remove prototype from production deploy"
-git push
-```
-
-Vercel auto-redeploys on push.
-
----
-
-## Optional — Remove `data/` JSON Files
-
-These 3 files (`data/*.json`) are source derivation files. The production site embeds all data inline and never loads them. If you want a cleaner deploy:
-
-```bash
-git rm -r data/
-git commit -m "Remove source data files (data is embedded inline in index.html)"
-git push
-```
-
----
-
 ## Rollback
 
 If something breaks:
@@ -203,4 +167,4 @@ Or simply open `index.html` in a browser — it's a static file, no server requi
 
 ## File That Never Changes
 
-[vercel.json](vercel.json) — Clean URL support + long cache headers for the `data/` folder.
+[vercel.json](../vercel.json) — Clean URL support + long cache headers for the `data/` folder.
