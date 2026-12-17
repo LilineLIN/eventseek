@@ -121,6 +121,8 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
 .divider{display:flex;align-items:center;gap:10px;margin:22px 0 14px;color:#B8B0A8;font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:#E8E3DE}
 
+.osm-light{filter:grayscale(1) brightness(1.08) contrast(.85)}
+.leaflet-control-attribution{font-size:9px}
 /* Event cards grid */
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
 .card-grid.col4{grid-template-columns:repeat(4,1fr);gap:10px}
@@ -291,7 +293,8 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
 
 /* Location detail panel */
 .loc-panel{background:#fff;border:1px solid #E8E3DE;border-radius:14px;overflow:hidden;margin-top:10px}
-.loc-panel .lp-photo{height:130px;background:#D4CFC9;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#9C948E}
+.loc-panel .lp-photo a.lp-sv{color:#0D9488;font-weight:600;text-decoration:none;padding:10px 14px;border:1px solid #0D9488;border-radius:999px;background:#fff}
+.loc-panel .lp-photo{height:90px;background:#D4CFC9;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#9C948E}
 .loc-panel .lp-info{padding:13px 15px}
 .loc-panel .lp-name{font-weight:700;font-size:.875rem;margin-bottom:3px}
 .loc-panel .lp-why{font-size:.75rem;color:#6B6560;margin-bottom:6px}
@@ -572,7 +575,7 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
       Urban spaces aren't just leftover land.<br>They're opportunities waiting for the right idea.
     </blockquote>
     <p style="font-size:.8125rem;color:#6B6560;line-height:1.45">
-      EventSeek shows that even in a highly planned city like Singapore, small, irregular leftover spaces persist &mdash; and each one has potential for the right kind of activation. EventSeek's search engine approach means every match is data-driven — not hand-picked but algorithmically discovered. Based on the analysis of 1,197 Street View panoramas across Jalan Besar, clustered into 5 spatial typologies via Self-Organizing Map.
+      EventSeek shows that even in a highly planned city like Singapore, small, irregular leftover spaces persist &mdash; and each one has potential for the right kind of activation.
     </p>
   </div>
   <div class="tc mt-16">
@@ -593,7 +596,7 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
     An Urban Search Engine for Matching Events and Spatial Conditions<br><br>
     NUS Architecture &middot; AR5802 Advanced Architecture Studio<br>
     Lin Zhiyi &middot; 2026<br><br>
-    <span style="font-size:.625rem">Data: 1,197 Street View panoramas &middot; 5 typologies &middot; Self-Organizing Map clustering</span>
+    <span style="font-size:.625rem">Data: 5 typologies &middot; Self-Organizing Map clustering</span>
   </div>
 </section>
 
@@ -1223,9 +1226,11 @@ function renderExemplarLayer(opacity){
 }
 
 function initMap(){
-  mapInstance = L.map('mapEl',{zoomControl:true,attributionControl:false}).setView([1.3075,103.855],16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
+  mapInstance = L.map('mapEl',{zoomControl:true,attributionControl:true}).setView([1.3075,103.855],16);
+  // OpenStreetMap standard tiles (no API key needed), softened to a light grey by CSS (.osm-light)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,className:'osm-light',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(mapInstance);
   // Invalidate size after container becomes visible
   setTimeout(()=>mapInstance.invalidateSize(),100);
@@ -1236,9 +1241,11 @@ function selectPlot(plot,idx){
   selectedPlotIdx = idx;
   const t = TYPO[plot.cluster];
   document.getElementById('locPanel').style.display = 'block';
-  document.getElementById('locPhoto').innerHTML = '&#128247; Street View &mdash; Representative Example ' + (idx+1);
+  // Google Street View images cannot be embedded without an API key, so link out to Google Maps at this plot instead
+  const sv = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${plot.lat},${plot.lon}`;
+  document.getElementById('locPhoto').innerHTML = `<a class="lp-sv" href="${sv}" target="_blank" rel="noopener">&#128247; Open Street View at this spot &rarr;</a>`;
   document.getElementById('locName').innerHTML = `<span style="color:${t.hex}">${t.name}</span> &mdash; Representative Example ${idx+1}`;
-  document.getElementById('locWhy').textContent = `${plot.area_sqm} m² &middot; Openness ${(plot.openness*100).toFixed(0)}% &middot; Shade ${(plot.shade*100).toFixed(0)}% &middot; Enclosure ${(plot.enclosure*100).toFixed(0)}%`;
+  document.getElementById('locWhy').textContent = `${plot.area_sqm} m² · Openness ${(plot.openness*100).toFixed(0)}% · Shade ${(plot.shade*100).toFixed(0)}% · Enclosure ${(plot.enclosure*100).toFixed(0)}%`;
   document.getElementById('locTags').innerHTML = `<span class="loc-tag">${plot.area_sqm} m&sup2;</span><span class="loc-tag">Openness ${(plot.openness*100).toFixed(0)}%</span><span class="loc-tag">Enclosure ${(plot.enclosure*100).toFixed(0)}%</span><span class="loc-tag">${t.behaviour} behaviour</span><span class="loc-tag">Closest to centroid</span>`;
 }
 
@@ -1288,7 +1295,7 @@ function renderPipeline(){
     {n:1,h:'User Type',p:'Six user types identified: Micro-Entrepreneurs, Craft Practitioners, Brands &amp; Agencies, Community Organizers, Independent Artists, Urban Activists'},
     {n:2,h:'Event Intent',p:'Each user type seeks specific events &mdash; from vintage markets to outdoor cinemas to busking spots'},
     {n:3,h:'Needs Translation',p:'Human spatial needs are translated into 8 measurable metrics: Area, Shape Regularity, Transport Accessibility, Flatness, Pedestrian Connectivity, Openness Ratio, Shade Ratio, Spatial Enclosure'},
-    {n:4,h:'Urban Data SOM',p:'1,197 Street View panoramas are analysed. A Self-Organizing Map clusters them into 5 spatial typologies based on how the 8 metrics relate to each other'},
+    {n:4,h:'Urban Data SOM',p:'A Self-Organizing Map clusters the leftover plots into 5 spatial typologies based on how the 8 metrics relate to each other'},
     {n:5,h:'Site Typology',p:'<strong>Golden Nodes</strong> (308) &middot; <strong>Micro Dead Pockets</strong> (248) &middot; <strong>Cut-Off Exposed Grounds</strong> (244) &middot; <strong>High-Flow Open Grounds</strong> (230) &middot; <strong>Irregular Verges</strong> (167)'},
     {n:6,h:'Behaviour Strategy',p:'Three behavioural patterns: <strong>Gather</strong> (stay together) &middot; <strong>Linger</strong> (stay a while) &middot; <strong>Flow</strong> (keep moving)'},
     {n:7,h:'Design Recommendation',p:'EventSeek recommends which typologies best support which events &mdash; and suggests spatial strategies for activation'}
@@ -1356,7 +1363,7 @@ function init(){
     'font-weight:700;color:#E8A840','color:#1A1A1A','color:#9C948E');
   console.log('Urban Search Engine for Matching Events & Spatial Conditions');
   console.log('NUS Architecture · AR5802 · Lin Zhiyi · 2026');
-  console.log('Data: 1,197 Street View panoramas · 5 typologies · SOM clustering');
+  console.log('Data: 5 typologies · SOM clustering');
 }
 
 function loadPlotData(){

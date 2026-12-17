@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this framework, code or data, please cite it as below."
+title: "EventSeek: An Urban Search Engine for Matching Events and Spatial Conditions"
+type: software
+authors:
+  - family-names: Lin
+    given-names: Zhiyi
+    affiliation: "National University of Singapore"
+version: 1.0.0
+date-released: 2026-06-15
+license: MIT
+url: "https://zhiyiarchi.com"
+repository-code: "https://github.com/LilineLIN/eventseek"
+abstract: >-
+  EventSeek matches event ideas to leftover urban spaces. It translates the
+  spatial needs of events into eight plot metrics, scores the leftover plots
+  of Jalan Besar, Singapore, and groups them into typologies with a
+  Self-Organizing Map. Known limitations of the data are listed in the README.
+keywords:
+  - urban design
+  - leftover space
+  - SLOAP
+  - self-organizing map
+  - street view
+  - Singapore

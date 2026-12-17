@@ -1,0 +1,11 @@
+pandas
+numpy
+geopandas
+scikit-learn
+matplotlib
+folium
+pillow
+openpyxl
+joblib
+jupyter
+sompy @ git+https://github.com/sevamoo/SOMPY.git
