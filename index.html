@@ -293,7 +293,8 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
 
 /* Location detail panel */
 .loc-panel{background:#fff;border:1px solid #E8E3DE;border-radius:14px;overflow:hidden;margin-top:10px}
-.loc-panel .lp-photo{height:130px;background:#D4CFC9;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#9C948E}
+.loc-panel .lp-photo a.lp-sv{color:#0D9488;font-weight:600;text-decoration:none;padding:10px 14px;border:1px solid #0D9488;border-radius:999px;background:#fff}
+.loc-panel .lp-photo{height:90px;background:#D4CFC9;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#9C948E}
 .loc-panel .lp-info{padding:13px 15px}
 .loc-panel .lp-name{font-weight:700;font-size:.875rem;margin-bottom:3px}
 .loc-panel .lp-why{font-size:.75rem;color:#6B6560;margin-bottom:6px}
@@ -1240,7 +1241,9 @@ function selectPlot(plot,idx){
   selectedPlotIdx = idx;
   const t = TYPO[plot.cluster];
   document.getElementById('locPanel').style.display = 'block';
-  document.getElementById('locPhoto').innerHTML = '&#128247; Street View &mdash; Representative Example ' + (idx+1);
+  // Google Street View images cannot be embedded without an API key, so link out to Google Maps at this plot instead
+  const sv = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${plot.lat},${plot.lon}`;
+  document.getElementById('locPhoto').innerHTML = `<a class="lp-sv" href="${sv}" target="_blank" rel="noopener">&#128247; Open Street View at this spot &rarr;</a>`;
   document.getElementById('locName').innerHTML = `<span style="color:${t.hex}">${t.name}</span> &mdash; Representative Example ${idx+1}`;
   document.getElementById('locWhy').textContent = `${plot.area_sqm} m² · Openness ${(plot.openness*100).toFixed(0)}% · Shade ${(plot.shade*100).toFixed(0)}% · Enclosure ${(plot.enclosure*100).toFixed(0)}%`;
   document.getElementById('locTags').innerHTML = `<span class="loc-tag">${plot.area_sqm} m&sup2;</span><span class="loc-tag">Openness ${(plot.openness*100).toFixed(0)}%</span><span class="loc-tag">Enclosure ${(plot.enclosure*100).toFixed(0)}%</span><span class="loc-tag">${t.behaviour} behaviour</span><span class="loc-tag">Closest to centroid</span>`;
