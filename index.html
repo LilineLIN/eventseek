@@ -121,6 +121,8 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.3}
 .divider{display:flex;align-items:center;gap:10px;margin:22px 0 14px;color:#B8B0A8;font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:#E8E3DE}
 
+.osm-light{filter:grayscale(1) brightness(1.08) contrast(.85)}
+.leaflet-control-attribution{font-size:9px}
 /* Event cards grid */
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
 .card-grid.col4{grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1223,9 +1225,11 @@ function renderExemplarLayer(opacity){
 }
 
 function initMap(){
-  mapInstance = L.map('mapEl',{zoomControl:true,attributionControl:false}).setView([1.3075,103.855],16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
+  mapInstance = L.map('mapEl',{zoomControl:true,attributionControl:true}).setView([1.3075,103.855],16);
+  // OpenStreetMap standard tiles (no API key needed), softened to a light grey by CSS (.osm-light)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,className:'osm-light',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(mapInstance);
   // Invalidate size after container becomes visible
   setTimeout(()=>mapInstance.invalidateSize(),100);
@@ -1238,7 +1242,7 @@ function selectPlot(plot,idx){
   document.getElementById('locPanel').style.display = 'block';
   document.getElementById('locPhoto').innerHTML = '&#128247; Street View &mdash; Representative Example ' + (idx+1);
   document.getElementById('locName').innerHTML = `<span style="color:${t.hex}">${t.name}</span> &mdash; Representative Example ${idx+1}`;
-  document.getElementById('locWhy').textContent = `${plot.area_sqm} m² &middot; Openness ${(plot.openness*100).toFixed(0)}% &middot; Shade ${(plot.shade*100).toFixed(0)}% &middot; Enclosure ${(plot.enclosure*100).toFixed(0)}%`;
+  document.getElementById('locWhy').textContent = `${plot.area_sqm} m² · Openness ${(plot.openness*100).toFixed(0)}% · Shade ${(plot.shade*100).toFixed(0)}% · Enclosure ${(plot.enclosure*100).toFixed(0)}%`;
   document.getElementById('locTags').innerHTML = `<span class="loc-tag">${plot.area_sqm} m&sup2;</span><span class="loc-tag">Openness ${(plot.openness*100).toFixed(0)}%</span><span class="loc-tag">Enclosure ${(plot.enclosure*100).toFixed(0)}%</span><span class="loc-tag">${t.behaviour} behaviour</span><span class="loc-tag">Closest to centroid</span>`;
 }
 
