@@ -113,7 +113,7 @@ This was a one-semester studio project. These are the known problems, stated pla
 5. **The demo does not run the model live.**
    `index.html` maps search keywords to 8 curated event categories. Each category's recommended typology, match score and reasons were written by hand, informed by the typology analysis. The demo map shows a 133-plot subset of the study area.
 
-6. **The figure "1,197" counts plot records, not panoramas.** The demo text calls them "Street View panoramas"; they are leftover-plot records (see point 3).
+6. **"1,197" counts plot records, not panoramas.** An earlier version of the demo called them "Street View panoramas"; they are leftover-plot records (see point 3).
 
 7. **One neighbourhood, no field validation.** The typologies have not been tested against real events.
 
